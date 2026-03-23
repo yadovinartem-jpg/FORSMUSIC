@@ -2274,7 +2274,6 @@ body {
   min-width: 38px;
   text-align: right;
 }
-
 /* ===== Requested fixes: volume/progress/playlists/eq ===== */
 .compact-volume {
   background: transparent !important;
@@ -2389,7 +2388,6 @@ body {
   aspect-ratio: 1 / 1;
   height: auto;
 }
-
 /* ===== Alignment and layout hotfixes ===== */
 :root {
   --vk-main-bg: #04060a;
@@ -2872,7 +2870,7 @@ body,
 
 .playlist-hero-title {
   margin: 4px 0 8px;
-  font-size: 26px;
+  font-size: 36px;
   line-height: 1.04;
   color: #f8f7ff;
 }
@@ -2924,7 +2922,9 @@ body,
 .playlist-edit-panel {
   display: grid;
   gap: 14px;
-  padding: 8px 0 8px;
+  padding: 18px 0 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .playlist-visibility-toggle {
@@ -2994,7 +2994,7 @@ body,
   gap: 12px;
   padding: 12px 8px !important;
   background: transparent !important;
-  border-bottom: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 .playlist-track-item .track-mini-cover {
