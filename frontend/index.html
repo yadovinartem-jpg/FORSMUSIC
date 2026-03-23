@@ -60,9 +60,10 @@
                             <canvas id="playlistCoverEdit" class="playlist-cover-edit" width="150" height="150"></canvas>
                         </div>
                         <div class="playlist-hero-info">
-                            <div class="playlist-hero-label">Плейлист</div>
+                            <div id="playlistHeroLabel" class="playlist-hero-label">Плейлист</div>
                             <h4 id="playlistHeroTitle" class="playlist-hero-title">Новый плейлист</h4>
-                            <div id="playlistHeroMeta" class="playlist-hero-meta">0 треков • 0 минут</div>
+                            <div id="playlistHeroSubtitle" class="playlist-hero-subtitle"></div>
+                            <div id="playlistHeroMeta" class="playlist-hero-meta">Создатель плейлиста</div>
                             <div class="playlist-hero-actions">
                                 <button id="playlistPlayBtn" class="playlist-hero-btn primary">▶ Слушать</button>
                                 <button id="playlistShuffleBtn" class="playlist-hero-btn">🔀</button>
@@ -85,11 +86,18 @@
 
                     <div class="playlist-search hidden" id="playlistSearchPanel">
                         <input type="text" id="playlistSearchInput" placeholder="Быстрый поиск">
+                        <button id="playlistSearchClearBtn" class="playlist-search-clear" type="button">✕</button>
                     </div>
 
                     <div class="available-tracks-list hidden" id="availableTracksList"></div>
 
-                    <h4>Треки в плейлисте:</h4>
+                    <div class="playlist-tracks-header">
+                        <h4>Треки</h4>
+                        <div class="playlist-tracks-summary">
+                            <span id="playlistTracksCount">0</span>
+                            <span id="playlistTracksTotalDuration">0 минут</span>
+                        </div>
+                    </div>
                     <div class="playlist-tracks-list" id="playlistTracksList"></div>
                     <div class="playlist-actions">
                         <button id="deletePlaylistBtn" class="delete-playlist-btn hidden">Удалить плейлист</button>
@@ -266,7 +274,10 @@
 
         <section class="recent-section">
             <h2>Недавно прослушанные</h2>
-            <ul id="recentTracksList" class="recent-tracks-list"></ul>
+            <div class="recent-carousel">
+                <ul id="recentTracksList" class="recent-tracks-list"></ul>
+                <button id="recentNextBtn" class="recent-next-btn" type="button" aria-label="Показать следующие недавно прослушанные">›</button>
+            </div>
         </section>
 
         <section class="playlists-section">
