@@ -104,17 +104,6 @@ async function listMusicFiles() {
     return response.data._embedded?.items || [];
 }
 
-async function listMusicFiles() {
-  const response = await yandexApi.get('/resources', {
-    params: {
-      path: '/forsity-music',
-      limit: 200
-    }
-  });
-
-  return response.data._embedded?.items || [];
-}
-
 async function deleteFile(remotePath) {
     await yandexApi.delete('/resources', {
         params: { path: remotePath, permanently: true }
@@ -281,48 +270,41 @@ if (YANDEX_TOKEN) {
         }
     });
 
-app.get('/api/search', async (req, res) => {
-  try {
-    const query = String(req.query.q || '').trim().toLowerCase();
-    if (!query) {
-      return res.json({ results: [] });
-    }
+    // Поиск на Яндекс.Диске
+    app.get('/api/search', async (req, res) => {
+        try {
+            const query = String(req.query.q || '').trim().toLowerCase();
+            if (!query) {
+                return res.json({ results: [] });
+            }
 
-    const items = await listMusicFiles();
-    const results = items
-      .filter((item) => item.type === 'file')
-      .map((item) => {
-        const baseName = item.name.replace(/\.[^.]+$/, '');
-        const [titlePart, artistPart] = baseName.split(' - ');
-        return {
-          title: titlePart || baseName,
-          artist: artistPart || '',
-          name: item.name,
-          path: item.path,
-          addedAt: item.created || item.modified || new Date().toISOString()
-        };
-      })
-      .filter((item) => {
-        const haystack = `${item.title} ${item.artist} ${item.name}`.toLowerCase();
-        return haystack.includes(query);
-      })
-      .slice(0, 30);
+            const items = await listMusicFiles();
+            const results = items
+                .filter((item) => item.type === 'file')
+                .map((item) => {
+                    const baseName = item.name.replace(/\.[^.]+$/, '');
+                    const [titlePart, artistPart] = baseName.split(' - ');
+                    return {
+                        title: titlePart || baseName,
+                        artist: artistPart || '',
+                        name: item.name,
+                        path: item.path,
+                        addedAt: item.created || item.modified || new Date().toISOString()
+                    };
+                })
+                .filter((item) => {
+                    const haystack = `${item.title} ${item.artist} ${item.name}`.toLowerCase();
+                    return haystack.includes(query);
+                })
+                .slice(0, 30);
 
-    res.json({ results });
-  } catch (error) {
-    console.error('❌ Ошибка поиска треков:', error.response?.data || error.message);
-    res.status(500).json({ error: 'Search failed' });
-  }
-});
-
-// ========== HEALTH CHECK ==========
-app.get('/api/health', (req, res) => {
-  res.json({ 
-    status: 'ok', 
-    storage: 'yandex-disk',
-    timestamp: new Date().toISOString()
-  });
-});
+            res.json({ results });
+        } catch (error) {
+            console.error('❌ Ошибка поиска треков:', error.response?.data || error.message);
+            res.status(500).json({ error: 'Search failed' });
+        }
+    });
+}
 
 // ========== ЗАПУСК СЕРВЕРА ==========
 app.listen(PORT, '0.0.0.0', () => {
