@@ -4,7 +4,7 @@ if (tg) {
     tg.expand();
 }
 // Адрес бэкенд-сервера
-const API_URL = 'http://144.31.156.139:3000/api';
+const API_URL = 'http://144.31.156.139:3000/api'; 
 
 // ========== ЭЛЕМЕНТЫ ==========
 // Шапка
@@ -21,9 +21,7 @@ const confirmUploadBtn = document.getElementById('confirmUploadBtn');
 const playlistModal = document.getElementById('playlistModal');
 const closePlaylistModalBtn = document.getElementById('closePlaylistModalBtn');
 const playlistModalTitle = document.getElementById('playlistModalTitle');
-const playlistHeroLabel = document.getElementById('playlistHeroLabel');
 const playlistHeroTitle = document.getElementById('playlistHeroTitle');
-const playlistHeroSubtitle = document.getElementById('playlistHeroSubtitle');
 const playlistHeroMeta = document.getElementById('playlistHeroMeta');
 const playlistDurationSummary = document.getElementById('playlistDurationSummary');
 const playlistViewPanel = document.getElementById('playlistViewPanel');
@@ -34,11 +32,8 @@ const playlistNameInput = document.getElementById('playlistNameInput');
 const playlistDescInput = document.getElementById('playlistDescInput');
 const playlistVisibilityInput = document.getElementById('playlistVisibilityInput');
 const playlistSearchInput = document.getElementById('playlistSearchInput');
-const playlistSearchClearBtn = document.getElementById('playlistSearchClearBtn');
 const availableTracksList = document.getElementById('availableTracksList');
 const playlistTracksList = document.getElementById('playlistTracksList');
-const playlistTracksCount = document.getElementById('playlistTracksCount');
-const playlistTracksTotalDuration = document.getElementById('playlistTracksTotalDuration');
 const savePlaylistBtn = document.getElementById('savePlaylistBtn');
 const deletePlaylistBtn = document.getElementById('deletePlaylistBtn');
 const changePlaylistCoverBtn = document.getElementById('changePlaylistCoverBtn');
@@ -160,33 +155,14 @@ function updatePlaylistMeta() {
     const countText = `${playlistTracks.length} ${playlistTracks.length === 1 ? 'трек' : 'треков'}`;
     const durationText = formatPlaylistDuration(totalDuration);
 
-    if (playlistHeroLabel) {
-        playlistHeroLabel.textContent = playlistEditMode ? 'Редактирование плейлиста' : 'Плейлист';
-    }
-
     if (playlistHeroTitle) {
         playlistHeroTitle.textContent = playlistNameInput?.value?.trim() || 'Новый плейлист';
     }
-
-    if (playlistHeroSubtitle) {
-        playlistHeroSubtitle.textContent = playlistDescInput?.value?.trim() || '';
-    }
-
     if (playlistHeroMeta) {
-        const playlist = currentPlaylistId ? playlists.find(p => p.id === currentPlaylistId) : null;
-        playlistHeroMeta.textContent = playlist?.owner || CURRENT_USER_NAME;
+        playlistHeroMeta.textContent = `${countText} • ${durationText}`;
     }
-
     if (playlistDurationSummary) {
         playlistDurationSummary.textContent = `${playlistTracks.length} аудиозаписей • ${durationText}`;
-    }
-
-    if (playlistTracksCount) {
-        playlistTracksCount.textContent = countText;
-    }
-
-    if (playlistTracksTotalDuration) {
-        playlistTracksTotalDuration.textContent = durationText;
     }
 }
 
@@ -203,7 +179,6 @@ function setPlaylistMode(isEditMode) {
     if (savePlaylistBtn) savePlaylistBtn.classList.toggle('hidden', !isEditMode);
     if (deletePlaylistBtn) deletePlaylistBtn.classList.toggle('hidden', !isEditMode || !currentPlaylistId);
     if (playlistModalTitle) playlistModalTitle.textContent = isEditMode ? 'Редактирование плейлиста' : '';
-    updatePlaylistMeta();
 }
 
 // ========== РИСОВАНИЕ ==========
@@ -1342,17 +1317,7 @@ playlistFollowBtn?.addEventListener('click', () => {
     updatePlaylistsGrid();
 });
 playlistNameInput?.addEventListener('input', updatePlaylistMeta);
-playlistDescInput?.addEventListener('input', updatePlaylistMeta);
 playlistSearchInput?.addEventListener('input', updateAvailableTracksList);
-
-if (playlistSearchClearBtn) {
-    playlistSearchClearBtn.addEventListener('click', () => {
-        if (playlistSearchInput) {
-            playlistSearchInput.value = '';
-            updateAvailableTracksList();
-        }
-    });
-}
 
 changePlaylistCoverBtn?.addEventListener('click', () => {
     if (playlistEditMode) coverFileInput?.click();
